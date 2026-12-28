@@ -1,12 +1,47 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#08151c"><title>Hack the Human — Jeux interactifs</title><link rel="stylesheet" href="css/style.css"></head>
-<body><header><a class="brand" href="#top"><span class="mark">H</span> HACK THE HUMAN</a><nav><button data-screen="home" class="nav active">Accueil</button><button data-screen="quiz" class="nav">Quiz</button><button data-screen="cross" class="nav">Mots croisés</button></nav></header>
-<main id="top">
-<section id="home" class="screen">
-<div class="hero"><div class="hero-copy"><p class="eyebrow">TECHNIQUES DE COMMUNICATION · CYBERSÉCURITÉ</p><h1>Le facteur<br><em>humain.</em></h1><p class="lead">Sauras-tu reconnaître la manipulation ? Teste tes réflexes et déjoue les pièges de l’ingénierie sociale.</p><div class="actions"><button class="primary" data-screen="quiz">Commencer le quiz →</button><button class="secondary" data-screen="cross">Résoudre la grille</button></div></div><div class="hero-art" aria-hidden="true"><div class="orbit o1"></div><div class="orbit o2"></div><div class="orbit o3"></div><div class="center-icon">⌘</div><span class="tag tag1">STOP</span><span class="tag tag2">THINK</span><span class="tag tag3">VERIFY</span></div></div>
-<div class="cards"><button class="game-card" data-screen="quiz"><div class="symbol">?</div><div><small>10 QUESTIONS · 4 CHOIX</small><h2>Quiz de sensibilisation</h2><p>Évalue les bons réflexes, une question à la fois.</p></div><span class="arrow">→</span></button><button class="game-card" data-screen="cross"><div class="symbol grid-symbol">▦</div><div><small>10 MOTS · 5 HORIZONTAUX · 5 VERTICAUX</small><h2>Mots croisés</h2><p>Retrouve les concepts clés à partir des indices.</p></div><span class="arrow">→</span></button></div>
-</section>
-<section id="quiz" class="screen" hidden><div class="section-head"><p class="eyebrow">DÉFI 01</p><h1>Quiz interactif</h1><p>Une seule bonne réponse par question.</p></div><div class="panel quiz-panel"><div class="progress-line"><span id="q-number"></span><span id="q-score"></span></div><div class="progress"><div id="q-progress"></div></div><div id="quiz-content" aria-live="polite"></div><div class="actions"><button id="next" class="primary" hidden>Suivant →</button><button id="restart" class="secondary">Recommencer</button></div></div></section>
-<section id="cross" class="screen" hidden><div class="section-head"><p class="eyebrow">DÉFI 02</p><h1>Mots croisés</h1><p>Choisis un indice, puis complète le mot. Les réponses s’écrivent sans accents.</p></div>
-<div class="cross-layout"><div class="panel grid-panel"><div class="progress-line"><span id="word-count">0 / 10 mots corrects</span><span id="direction"></span></div><div class="grid-wrap"><div id="cross-grid" aria-label="Grille de mots croisés"></div></div><div id="selected-clue" class="selected-clue"></div><div class="actions"><button id="check" class="primary">Vérifier</button><button id="hint" class="secondary">Révéler une lettre</button><button id="solve" class="secondary">Correction</button><button id="clear" class="text-btn">Effacer</button></div><p id="cross-feedback" role="status"></p></div><aside class="panel clues"><h2>Indices</h2><h3>→ Horizontaux</h3><div id="clue-H"></div><h3>↓ Verticaux</h3><div id="clue-V"></div></aside></div></section>
-</main><footer><span>STOP. THINK. VERIFY.</span><span>Mohamed Nidhal Salhi · Mohamed Aymen Boughdiri · Nouha Ayari</span></footer><script src="js/data.js"></script><script src="js/app.js"></script></body></html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08151c">
+  <title>Mots croisés — Hack the Human</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="#top"><span class="mark">H</span> HACK THE HUMAN</a>
+    <span class="header-label">MOTS CROISÉS · CYBERSÉCURITÉ</span>
+  </header>
+  <main id="top">
+    <section id="cross" class="screen">
+      <div class="section-head">
+        <p class="eyebrow">DÉFI <span>01 / CYBERSÉCURITÉ</span></p>
+        <h1>Mots <span>croisés.</span></h1>
+        <p>Choisis un indice, puis complète le mot. Les réponses s’écrivent sans accents.</p>
+      </div>
+      <div class="cross-layout">
+        <div class="panel grid-panel">
+          <div class="progress-line"><span id="word-count">0 / 10 mots corrects</span><span id="direction"></span></div>
+          <div class="word-progress" role="progressbar" aria-label="Mots correctement résolus" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><span id="word-progress-fill"></span></div>
+          <div class="grid-wrap"><div id="cross-grid" aria-label="Grille de mots croisés"></div></div>
+          <div id="selected-clue" class="selected-clue"></div>
+          <div class="actions">
+            <button id="check" class="primary">Vérifier</button>
+            <button id="hint" class="secondary">Révéler une lettre</button>
+            <button id="solve" class="secondary">Correction</button>
+            <button id="clear" class="text-btn">Effacer</button>
+          </div>
+          <p id="cross-feedback" role="status"></p>
+        </div>
+        <aside class="panel clues">
+          <div class="clue-group"><h2><span>→</span> Horizontaux <small>5 mots</small></h2><div id="clue-H"></div></div>
+          <div class="clue-group"><h2><span>↓</span> Verticaux <small>5 mots</small></h2><div id="clue-V"></div></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <footer><span>STOP. THINK. VERIFY.</span><span>Mohamed Nidhal Salhi · Mohamed Aymen Boughdiri · Nouha Ayari</span></footer>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
